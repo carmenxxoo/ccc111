@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="把产品参考图转化为可复用的 AI 图片提示词。所有分析都在浏览器本地完成。">
+  <meta name="theme-color" content="#173d2d">
+  <title>VISREF LAB — 视觉参考图提示词实验室</title>
+  <style>
+    :root{--paper:#f4f0e7;--card:#fbfaf6;--ink:#17211c;--green:#173d2d;--orange:#ee6330;--line:#d7d2c8;--muted:#707a73;--dark:#16211b;--white:#fff}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer}.topbar{height:70px;padding:0 max(24px,5vw);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(244,240,231,.92);backdrop-filter:blur(12px);z-index:5}.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.12em}.mark{width:29px;height:29px;display:grid;place-items:center;border-radius:4px;background:var(--green);color:#fff;font:italic 18px Georgia}.brand b{color:var(--orange)}.topbar nav{display:flex;gap:28px}.topbar nav a{font-size:12px;color:var(--muted);text-decoration:none}.topbar nav a:hover{color:var(--orange)}.hero{max-width:1280px;margin:auto;padding:76px 5vw 52px;display:flex;justify-content:space-between;align-items:end;gap:40px}.eyebrow{font-size:10px;letter-spacing:.2em;font-weight:800;color:#68736c}.eyebrow:before{content:"";display:inline-block;width:20px;height:2px;background:var(--orange);vertical-align:middle;margin-right:9px}.hero h1{margin:20px 0 0;font:400 clamp(42px,6vw,76px)/1.05 Georgia,"Songti SC",serif;letter-spacing:-.045em}.hero h1 em{color:var(--green);font-weight:400}.intro{max-width:330px;border-left:1px solid var(--line);padding-left:28px;color:var(--muted);font-size:13px;line-height:1.8}.intro strong{display:block;margin-top:15px;color:#9a9d97;font-size:9px;letter-spacing:.14em}.studio{max-width:1280px;margin:auto;padding:0 5vw 76px;display:grid;grid-template-columns:.9fr 1.1fr;gap:18px}.panel{border:1px solid var(--line);background:var(--card);padding:24px}.panel-title{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:750;margin-bottom:20px}.panel-title span:first-child b{color:var(--orange);font-size:10px;margin-right:8px}.ghost{border:0;background:transparent;color:var(--muted);font-size:10px}.drop{width:100%;height:320px;border:1px dashed #bbbdb4;background:#efebe2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;color:var(--ink);overflow:hidden;position:relative}.drop.drag{border-color:var(--orange);background:#f6e8dc}.drop.has-image{border-style:solid}.drop img{width:100%;height:100%;object-fit:contain;background:#e5e0d6}.upload-icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:white;font-size:22px}.drop strong{font:400 17px Georgia,"Songti SC",serif}.drop small{font-size:10px;color:#8a918b}.drop i{font-size:10px;color:var(--orange);font-style:normal;font-weight:750}.file-meta{min-height:36px;padding:10px 0 0;display:flex;justify-content:space-between;gap:12px;color:#949a95;font-size:9px}.analyze{width:100%;height:48px;border:0;background:var(--green);color:#fff;text-align:left;padding:0 17px;font-weight:750;font-size:11px}.analyze span{color:#f0a27e;margin-right:8px}.analyze b{float:right;font-size:18px}.analyze:disabled{opacity:.42;cursor:not-allowed}.status{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:9px;font-weight:400}.status i{width:6px;height:6px;border-radius:50%;background:#39a16c}.palette-wrap{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid #e1ddd4}.palette-wrap>span{font-size:9px;color:var(--muted)}.palette{display:flex}.swatch{width:54px;height:36px;border:0;padding:0;position:relative}.swatch:first-child:after{content:attr(data-color);position:absolute;left:4px;bottom:3px;color:white;font-size:7px;text-shadow:0 1px 3px #0007}.metrics{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e1ddd4}.metric{display:flex;gap:13px;padding:22px 10px 22px 0;min-width:0}.metric:nth-child(odd){border-right:1px solid #e1ddd4}.metric:nth-child(even){padding-left:20px}.metric-icon{flex:0 0 31px;height:31px;border:1px solid #cfd0c8;display:grid;place-items:center;color:var(--orange)}.metric small{display:block;color:#8b938d;font-size:9px;margin-bottom:6px}.metric strong{font:400 14px Georgia,"Songti SC",serif}.metric p{margin:4px 0 0;color:#989c97;font-size:9px;line-height:1.45}.semantic{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:20px}.semantic label{font-size:9px;color:var(--muted)}.semantic label.full{grid-column:1/-1}.semantic input{display:block;width:100%;margin-top:7px;padding:11px 12px;border:1px solid var(--line);background:#f5f1e9;color:var(--ink);outline:none}.semantic input:focus{border-color:var(--orange)}.prompt-section{background:var(--dark);color:#fff;padding:70px max(5vw,calc((100vw - 1280px)/2 + 5vw))}.prompt-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:23px}.prompt-head h2{margin:0;font:400 30px Georgia,"Songti SC",serif}.prompt-head p{margin:7px 0 0;color:#99a39d;font-size:10px}.model-tabs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #3b463f;border-bottom:0}.model-tabs button{min-height:58px;border:0;border-right:1px solid #3b463f;background:#202b25;color:#849088;text-align:left;padding:13px 15px;font-size:11px;font-weight:750}.model-tabs button:last-child{border-right:0}.model-tabs button.active{color:#fff;background:#29372f;box-shadow:inset 0 -2px var(--orange)}.model-tabs small{display:block;margin-top:4px;color:#77837b;font-size:8px;font-weight:400}.prompt-box{border:1px solid #3b463f;background:#19231e;padding:24px}.prompt-meta{display:flex;justify-content:space-between;color:#7f8b84;font-size:9px}.prompt-box pre{min-height:240px;margin:18px 0;white-space:pre-wrap;color:#dce2de;font:12px/1.9 Inter,-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.prompt-empty{min-height:240px;border:1px dashed #3b463f;display:grid;place-items:center;color:#7c8881;font-size:11px}.prompt-actions{display:flex;justify-content:flex-end}.copy{border:0;background:var(--orange);color:#fff;padding:11px 17px;font-size:10px;font-weight:750}.copy:disabled{opacity:.45;cursor:not-allowed}.privacy{max-width:1280px;margin:auto;padding:68px 5vw;display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}.privacy h2{margin:15px 0;font:400 38px/1.2 Georgia,"Songti SC",serif}.privacy p{color:var(--muted);font-size:12px;line-height:1.8}.privacy-card{border:1px solid var(--line);background:var(--card);padding:24px}.privacy-item{padding:15px 0;border-bottom:1px solid var(--line);display:flex;gap:16px}.privacy-item:last-child{border-bottom:0}.privacy-item span{color:var(--orange)}.privacy-item strong{display:block;font-size:12px}.privacy-item small{color:var(--muted);font-size:9px;line-height:1.5}footer{border-top:1px solid var(--line);padding:25px 5vw;display:flex;justify-content:space-between;align-items:center;color:#8a918b;font-size:9px}footer em{font:italic 12px Georgia}.toast{position:fixed;right:20px;bottom:20px;background:var(--green);color:#fff;padding:12px 16px;font-size:11px;transform:translateY(90px);opacity:0;transition:.25s;z-index:9}.toast.show{transform:translateY(0);opacity:1}@media(max-width:800px){.topbar nav{display:none}.hero{display:block;padding-top:45px}.intro{margin-top:32px}.studio{grid-template-columns:1fr}.drop{height:260px}.model-tabs{grid-template-columns:1fr 1fr}.model-tabs button:nth-child(2){border-right:0}.model-tabs button:nth-child(-n+2){border-bottom:1px solid #3b463f}.privacy{grid-template-columns:1fr}.palette .swatch{width:42px}footer em{display:none}}@media(max-width:430px){.panel{padding:18px}.metrics{grid-template-columns:1fr}.metric:nth-child(odd){border-right:0}.metric:nth-child(even){padding-left:0}.semantic{grid-template-columns:1fr}.semantic label.full{grid-column:auto}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="mark">V</span><span>VISREF <b>LAB</b></span></a>
+    <nav aria-label="主导航"><a href="#studio">工作台</a><a href="#prompt">提示词</a><a href="#privacy">隐私说明</a></nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div><span class="eyebrow">VISUAL REVERSE ENGINEERING</span><h1>把参考图，翻译成<br><em>可复用的 AI 提示词</em></h1></div>
+      <div class="intro">上传一张产品图，读取真实色彩、画幅与主体构图，并为常用 AI 模型生成清晰、可复制的中文提示词。<strong>01 上传 · 02 读取 · 03 生成</strong></div>
+    </section>
+
+    <section class="studio" id="studio">
+      <article class="panel">
+        <div class="panel-title"><span><b>01</b>参考图</span><button class="ghost" id="reset" type="button">↻ 重置</button></div>
+        <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        <button class="drop" id="drop" type="button">
+          <span class="upload-icon">↥</span><strong>拖拽产品图到这里</strong><small>或点击浏览文件 · JPG / PNG / WEBP</small><i>选择参考图</i>
+        </button>
+        <div class="file-meta"><span id="filename">建议 1200 × 1200 px 以上</span><span id="dimensions">—</span></div>
+        <button class="analyze" id="analyze" type="button" disabled><span>✦</span>读取图片数据<b>→</b></button>
+      </article>
+
+      <article class="panel" id="analysis">
+        <div class="panel-title"><span><b>02</b>图片数据拆解</span><span class="status"><i></i><span id="status">等待上传</span></span></div>
+        <div class="palette-wrap"><span>图片主色板</span><div class="palette" id="palette"></div></div>
+        <div class="metrics">
+          <div class="metric"><span class="metric-icon">◒</span><div><small>色调体系</small><strong id="temperature">等待图片</strong><p id="brightness">—</p></div></div>
+          <div class="metric"><span class="metric-icon">▣</span><div><small>画面规格</small><strong id="orientation">—</strong><p id="size">—</p></div></div>
+          <div class="metric"><span class="metric-icon">◎</span><div><small>主体占比</small><strong id="coverage">—</strong><p>依据边缘与背景差异估算</p></div></div>
+          <div class="metric"><span class="metric-icon">↘</span><div><small>摆放逻辑</small><strong id="position">—</strong><p>依据主体边界估算</p></div></div>
+        </div>
+        <div class="semantic">
+          <label>产品主体<input id="product" placeholder="例如：白色便携榨汁杯"></label>
+          <label>使用场景<input id="scene" value="保持参考图场景，用于商业产品视觉"></label>
+          <label class="full">视觉关键词<input id="keywords" placeholder="例如：极简、自然光、浅景深"></label>
+        </div>
+      </article>
+    </section>
+
+    <section class="prompt-section" id="prompt">
+      <div class="prompt-head"><div><h2><span style="color:var(--orange);font:700 10px Inter;margin-right:8px">03</span>多模型提示词</h2><p id="prompt-state">上传图片后自动生成</p></div></div>
+      <div class="model-tabs" id="models">
+        <button class="active" data-model="Gemini">Gemini<small>空间关系适配</small></button>
+        <button data-model="ChatGPT">ChatGPT<small>结构化执行</small></button>
+        <button data-model="Claude">Claude<small>语义约束</small></button>
+        <button data-model="GPT-Image 2">GPT‑Image 2<small>图像保真</small></button>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-meta"><span id="prompt-label">尚未生成</span><span id="count">—</span></div>
+        <div class="prompt-empty" id="empty">上传产品图后，这里会生成提示词</div>
+        <pre id="output" hidden></pre>
+        <div class="prompt-actions"><button class="copy" id="copy" type="button" disabled>复制提示词</button></div>
+      </div>
+    </section>
+
+    <section class="privacy" id="privacy">
+      <div><span class="eyebrow">PRIVATE BY DEFAULT</span><h2>你的图片，<br>只留在你的设备里</h2><p>分析完全在当前浏览器中运行。图片不会上传到服务器，也不会保存到本站。关闭或刷新页面后，图片即从内存中释放。</p></div>
+      <div class="privacy-card">
+        <div class="privacy-item"><span>01</span><div><strong>本地像素分析</strong><small>颜色、明度、画幅与主体位置均由浏览器现场计算。</small></div></div>
+        <div class="privacy-item"><span>02</span><div><strong>不收集文件</strong><small>没有账号、数据库或上传接口。</small></div></div>
+        <div class="privacy-item"><span>03</span><div><strong>结果可控</strong><small>你可以补充产品语义，再一键复制最终提示词。</small></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span class="brand"><span class="mark">V</span>VISREF LAB</span><em>Reference in. Evidence out.</em><span>浏览器本地运行 · v1.0</span></footer>
+  <div class="toast" id="toast" role="status">提示词已复制</div>
+
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const defaults = ["#d8d5cc","#e8e4dc","#f3f0e8","#b9bdb7","#69736c"];
+      let imageData = null, analysis = null, model = "Gemini";
+      const extras = {
+        Gemini: "优先理解对象的前后、左右、高低、遮挡、接触与留白关系；若空间关系与通用审美冲突，以参考图为准。",
+        ChatGPT: "请按产品主体、构图、镜头、材质、布景、光线与强制约束逐项执行，不省略、不互相替换。",
+        Claude: "请严格区分可见证据与推断；不确定的细节保持原图或留空，不用常识补全。",
+        "GPT-Image 2": "输入图像保真优先。保持产品轮廓、包装比例、标签位置、表面高光与接触阴影。"
+      };
+
+      function hex(r,g,b){return "#"+[r,g,b].map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");}
+      function inspect(img, filename){
+        const c=document.createElement("canvas"), scale=Math.min(180/img.naturalWidth,180/img.naturalHeight,1);
+        c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));
+        const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0,c.width,c.height);
+        const px=ctx.getImageData(0,0,c.width,c.height).data,bins=new Map(),edge=[];
+        let red=0,blue=0,light=0,total=0;
+        for(let y=0;y<c.height;y+=2)for(let x=0;x<c.width;x+=2){const i=(y*c.width+x)*4,r=px[i],g=px[i+1],b=px[i+2];if(px[i+3]<80)continue;red+=r;blue+=b;light+=.2126*r+.7152*g+.0722*b;total++;const key=`${r>>5}-${g>>5}-${b>>5}`,v=bins.get(key)||{n:0,r:0,g:0,b:0};v.n++;v.r+=r;v.g+=g;v.b+=b;bins.set(key,v);if(x<4||y<4||x>c.width-5||y>c.height-5)edge.push([r,g,b]);}
+        const bg=edge.reduce((a,p)=>[a[0]+p[0],a[1]+p[1],a[2]+p[2]],[0,0,0]).map(v=>v/Math.max(1,edge.length));
+        let minX=c.width,maxX=0,minY=c.height,maxY=0,subject=0;
+        for(let y=0;y<c.height;y+=2)for(let x=0;x<c.width;x+=2){const i=(y*c.width+x)*4;if(Math.hypot(px[i]-bg[0],px[i+1]-bg[1],px[i+2]-bg[2])>48){minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);subject++;}}
+        const palette=[...bins.values()].sort((a,b)=>b.n-a.n).slice(0,5).map(v=>hex(v.r/v.n,v.g/v.n,v.b/v.n));
+        while(palette.length<5)palette.push(defaults[palette.length]);
+        const r=red/Math.max(1,total),b=blue/Math.max(1,total),lum=light/Math.max(1,total),ratio=img.naturalWidth/img.naturalHeight,cx=(minX+maxX)/2/c.width,cy=(minY+maxY)/2/c.height;
+        return {filename,dimensions:`${img.naturalWidth} × ${img.naturalHeight}`,palette,temperature:r-b>12?"暖色调":b-r>12?"冷色调":"中性色调",brightness:lum>180?"高明度":lum<85?"低明度":"中等明度",orientation:ratio>1.15?"横向画幅":ratio<.87?"竖向画幅":"方形画幅",coverage:Math.max(1,Math.min(100,Math.round(subject/Math.max(1,total)*100))),position:`${cx<.43?"左侧":cx>.57?"右侧":"中央"}${cy<.43?"偏上":cy>.6?"偏下":"居中"}`};
+      }
+      function renderPalette(colors=defaults){$("palette").innerHTML=colors.map((c,i)=>`<span class="swatch" data-color="${i===0?c:""}" style="background:${c}" title="${c}"></span>`).join("");}
+      function prompt(){
+        if(!analysis)return "";
+        const product=$("product").value.trim()||"参考图中的产品",scene=$("scene").value.trim()||"保持参考图场景",keywords=$("keywords").value.trim()||"严格匹配参考图";
+        return `以已上传参考图为唯一视觉依据，重现其中的${product}，用途为${scene}。视觉关键词：${keywords}。保持${analysis.orientation}与原始构图；主体${analysis.position}，约占画面${analysis.coverage}%。主色围绕${analysis.palette.join(" / ")}展开，保持${analysis.temperature}与${analysis.brightness}关系。未在参考图出现的元素不要添加。\n\n产品外形、颜色、结构、标签区域和比例必须忠于上传图。禁止推测品牌、虚构文字、改变包装或用通用风格覆盖原图。\n\n【${model} 执行补充】${extras[model]}`;
+      }
+      function updatePrompt(){const text=prompt();if(!text)return;$("empty").hidden=true;$("output").hidden=false;$("output").textContent=text;$("count").textContent=`${text.length} 字符 · 中文`;$("prompt-label").textContent=`已适配 ${model}`;$("prompt-state").textContent="已绑定当前图片分析结果";$("copy").disabled=false;}
+      function apply(file){if(!file||!file.type.startsWith("image/"))return;const reader=new FileReader();reader.onload=()=>{imageData=reader.result;const img=new Image();img.onload=()=>{analysis=inspect(img,file.name);$("drop").classList.add("has-image");$("drop").innerHTML=`<img src="${imageData}" alt="已上传的产品参考图">`;$("filename").textContent=file.name;$("dimensions").textContent=analysis.dimensions;$("analyze").disabled=false;$("status").textContent="图片已就绪";};img.src=imageData;};reader.readAsDataURL(file);}
+      function showAnalysis(){if(!analysis)return;renderPalette(analysis.palette);$("temperature").textContent=analysis.temperature;$("brightness").textContent=analysis.brightness;$("orientation").textContent=analysis.orientation;$("size").textContent=analysis.dimensions;$("coverage").textContent=analysis.coverage+"%";$("position").textContent=analysis.position;$("status").textContent="本地分析完成";updatePrompt();$("analysis").scrollIntoView({behavior:"smooth",block:"center"});}
+      function reset(){imageData=null;analysis=null;$("file").value="";$("drop").className="drop";$("drop").innerHTML='<span class="upload-icon">↥</span><strong>拖拽产品图到这里</strong><small>或点击浏览文件 · JPG / PNG / WEBP</small><i>选择参考图</i>';$("filename").textContent="建议 1200 × 1200 px 以上";$("dimensions").textContent="—";$("analyze").disabled=true;$("status").textContent="等待上传";$("temperature").textContent="等待图片";$("brightness").textContent=$("orientation").textContent=$("size").textContent=$("coverage").textContent=$("position").textContent="—";renderPalette();$("empty").hidden=false;$("output").hidden=true;$("copy").disabled=true;$("prompt-label").textContent="尚未生成";$("count").textContent="—";$("prompt-state").textContent="上传图片后自动生成";}
+      renderPalette();
+      $("drop").addEventListener("click",()=>$("file").click());$("file").addEventListener("change",e=>apply(e.target.files[0]));
+      ["dragenter","dragover"].forEach(n=>$("drop").addEventListener(n,e=>{e.preventDefault();$("drop").classList.add("drag");}));
+      ["dragleave","drop"].forEach(n=>$("drop").addEventListener(n,e=>{e.preventDefault();$("drop").classList.remove("drag");}));
+      $("drop").addEventListener("drop",e=>apply(e.dataTransfer.files[0]));$("analyze").addEventListener("click",showAnalysis);$("reset").addEventListener("click",reset);
+      [$("product"),$("scene"),$("keywords")].forEach(el=>el.addEventListener("input",updatePrompt));
+      $("models").addEventListener("click",e=>{const b=e.target.closest("button[data-model]");if(!b)return;model=b.dataset.model;document.querySelectorAll("#models button").forEach(x=>x.classList.toggle("active",x===b));updatePrompt();});
+      $("copy").addEventListener("click",async()=>{await navigator.clipboard.writeText(prompt());$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1500);});
+    })();
+  </script>
+</body>
+</html>
